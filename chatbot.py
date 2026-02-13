@@ -9,6 +9,8 @@ from telegram.ext import ApplicationBuilder, MessageHandler, ContextTypes, filte
 import configparser
 import logging
 
+from ChatGPT_HKBU import ChatGPT
+gpt = None
 
 def main():
     # Configure logging so you can see initialization and error messages
@@ -19,6 +21,10 @@ def main():
     logging.info('INIT: Loading configuration...')
     config = configparser.ConfigParser()
     config.read('config.ini')
+
+    global gpt
+    gpt = ChatGPT(config)
+
 
     # Create an Application for your bot
     logging.info('INIT: Connecting the Telegram bot...')
@@ -36,9 +42,9 @@ def main():
 async def callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     logging.info("UPDATE: " + str(update))
 
-    # send the echo back to the client
-    text = update.message.text.upper()
-    await update.message.reply_text(text)
+    loading_message = await update.message.reply_text('Thinking...')
+    response = gpt.submit(update.message.text)
+    await loading_message.edit_text(response)
 
 
 if __name__ == '__main__':

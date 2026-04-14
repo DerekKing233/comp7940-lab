@@ -27,7 +27,7 @@ jobs:
           # Safe repo update: only fast-forward main.
           git fetch --prune origin
           git checkout main
-          git pull --ff-only origin main
+          git reset --hard origin/main
 
           docker build -t chatbot-container .
 

@@ -3,7 +3,7 @@ import configparser
 
 
 
-# A simple client for the ChatGPT REST API
+
 class ChatGPT:
     def __init__(self, config):
         # Read API configuration values from the ini file

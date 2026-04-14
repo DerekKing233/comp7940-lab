@@ -4,3 +4,4 @@ config.ini
 global-bundle.pem
 __pycache__/
 venv/
+chatbot.tar
